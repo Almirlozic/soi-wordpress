@@ -1,0 +1,63 @@
+/* =========================================
+   Soï – egen CSS (interaktivitet og overlay)
+   ========================================= */
+
+/* ---------- Header oven på hero-videoen ----------
+   Gælder kun sider med en Cover-blok med klassen .soi-hero.
+   Headeren er det første element i .wp-site-blocks */
+body:has(.soi-hero) .wp-site-blocks > :first-child {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+}
+body:has(.soi-hero) .wp-site-blocks > :first-child,
+body:has(.soi-hero) .wp-site-blocks > :first-child * {
+  background-color: transparent !important;
+}
+body:has(.soi-hero) .wp-site-blocks > :first-child a {
+  color: #fff !important;
+  font-weight: 500;
+}
+body:has(.soi-hero) .wp-site-blocks > :first-child .wp-block-navigation {
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+body:has(.soi-hero) .soi-hero {
+  margin-block-start: 0 !important;
+}
+/* Når du er logget ind, er der en sort admin-bar øverst */
+body.admin-bar:has(.soi-hero) .wp-site-blocks > :first-child {
+  top: 32px;
+}
+
+/* ---------- Knapper: hover og fokus ---------- */
+.wp-block-button__link {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+.wp-block-button__link:hover {
+  background-color: var(--wp--preset--color--sand);
+  color: var(--wp--preset--color--brown);
+  transform: translateY(-2px);
+}
+.wp-block-button.is-style-outline .wp-block-button__link:hover {
+  background-color: var(--wp--preset--color--brown);
+  color: var(--wp--preset--color--sand);
+}
+.wp-block-button__link:focus-visible {
+  outline: 2px solid var(--wp--preset--color--taupe);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wp-block-button__link {
+    transition: none;
+  }
+  .wp-block-button__link:hover {
+    transform: none;
+  }
+}

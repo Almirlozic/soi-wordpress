@@ -1,0 +1,110 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "color": {
+      "palette": [
+        { "slug": "brown", "name": "Brun", "color": "#2E1314" },
+        { "slug": "text", "name": "Brødtekst", "color": "#4A3A37" },
+        { "slug": "cream", "name": "Creme", "color": "#F7F3EE" },
+        { "slug": "sand", "name": "Sand", "color": "#F5F0E9" },
+        { "slug": "taupe", "name": "Taupe", "color": "#CBB9B0" },
+        { "slug": "white", "name": "Hvid", "color": "#FFFFFF" }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "slug": "playfair",
+          "name": "Playfair Display",
+          "fontFamily": "\"Playfair Display\", Georgia, serif",
+          "fontFace": [
+            {
+              "fontFamily": "Playfair Display",
+              "fontWeight": "400 900",
+              "fontStyle": "normal",
+              "src": ["file:./assets/fonts/PlayfairDisplay-Variable.ttf"]
+            },
+            {
+              "fontFamily": "Playfair Display",
+              "fontWeight": "400 900",
+              "fontStyle": "italic",
+              "src": ["file:./assets/fonts/PlayfairDisplay-Italic-Variable.ttf"]
+            }
+          ]
+        },
+        {
+          "slug": "dm-sans",
+          "name": "DM Sans",
+          "fontFamily": "\"DM Sans\", system-ui, sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "DM Sans",
+              "fontWeight": "100 1000",
+              "fontStyle": "normal",
+              "src": ["file:./assets/fonts/DMSans-Variable.ttf"]
+            },
+            {
+              "fontFamily": "DM Sans",
+              "fontWeight": "100 1000",
+              "fontStyle": "italic",
+              "src": ["file:./assets/fonts/DMSans-Italic-Variable.ttf"]
+            }
+          ]
+        }
+      ],
+      "fontSizes": [
+        { "slug": "small", "name": "Lille", "size": "13px" },
+        { "slug": "medium", "name": "Brød", "size": "16px" },
+        { "slug": "large", "name": "Stor", "size": "20px" },
+        { "slug": "x-large", "name": "Sektion", "size": "clamp(28px, 3vw, 44px)" },
+        { "slug": "xx-large", "name": "Hero", "size": "clamp(40px, 5vw, 64px)" }
+      ]
+    },
+    "layout": { "contentSize": "1240px", "wideSize": "1512px" }
+  },
+  "styles": {
+    "color": {
+      "background": "var(--wp--preset--color--cream)",
+      "text": "var(--wp--preset--color--text)"
+    },
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--dm-sans)",
+      "fontSize": "var(--wp--preset--font-size--medium)",
+      "lineHeight": "1.6"
+    },
+    "elements": {
+      "heading": {
+        "color": { "text": "var(--wp--preset--color--brown)" },
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--playfair)",
+          "fontWeight": "400",
+          "lineHeight": "1.15"
+        }
+      },
+      "button": {
+        "color": {
+          "background": "var(--wp--preset--color--brown)",
+          "text": "var(--wp--preset--color--sand)"
+        },
+        "border": { "radius": "999px" },
+        "typography": {
+          "fontSize": "13px",
+          "fontWeight": "500",
+          "letterSpacing": "0.12em",
+          "textTransform": "uppercase"
+        }
+      },
+      "link": { "color": { "text": "var(--wp--preset--color--brown)" } }
+    },
+    "blocks": {
+      "core/cover": {
+        "color": { "text": "var(--wp--preset--color--white)" },
+        "elements": {
+          "heading": { "color": { "text": "var(--wp--preset--color--white)" } },
+          "link": { "color": { "text": "var(--wp--preset--color--white)" } }
+        }
+      }
+    }
+  }
+}
