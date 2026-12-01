@@ -41,8 +41,8 @@ body.admin-bar:has(.soi-hero) .wp-site-blocks > :first-child {
     transform 0.3s ease;
 }
 .wp-block-button__link:hover {
-  background-color: var(--wp--preset--color--sand);
-  color: var(--wp--preset--color--brown);
+  background-color: #4d2e2f !important;
+  color: var(--wp--preset--color--sand) !important;
   transform: translateY(-2px);
 }
 .wp-block-button.is-style-outline .wp-block-button__link:hover {
@@ -59,5 +59,227 @@ body.admin-bar:has(.soi-hero) .wp-site-blocks > :first-child {
   }
   .wp-block-button__link:hover {
     transform: none;
+  }
+}
+/* Fire sten fordelt jævnt og centreret */
+.soi-stones {
+  max-width: 900px;
+  margin-inline: auto !important;
+}
+.soi-stones > .wp-block-column {
+  flex: 1 1 0 !important;
+}
+
+/* ---------- Mørke sektioner (fx Gifts & Inspiration) ---------- */
+.soi-dark,
+.soi-dark h1,
+.soi-dark h2,
+.soi-dark h3,
+.soi-dark p,
+.soi-dark a:not(.wp-block-button__link) {
+  color: var(--wp--preset--color--cream) !important;
+}
+
+/* Lyse knapper med brun tekst på mørk baggrund */
+.soi-dark .wp-block-button__link {
+  background-color: var(--wp--preset--color--cream) !important;
+  color: var(--wp--preset--color--brown) !important;
+}
+.soi-dark .wp-block-button__link:hover {
+  background-color: #e4ded6 !important;
+  color: var(--wp--preset--color--brown) !important;
+}
+
+/* ---------- Header: sticky på alle sider ---------- */
+.wp-site-blocks > :first-child {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--wp--preset--color--cream);
+  transition:
+    background-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+body.admin-bar .wp-site-blocks > :first-child {
+  top: 32px; /* plads til den sorte admin-bar, når du er logget ind */
+}
+
+/* ---------- Forsiden: gennemsigtig header oven på videoen ---------- */
+body:has(.soi-hero) .wp-site-blocks > :first-child {
+  position: fixed;
+  left: 0;
+  right: 0;
+  background-color: transparent !important;
+}
+body:has(.soi-hero) .wp-site-blocks > :first-child * {
+  background-color: transparent !important;
+}
+body:has(.soi-hero) .wp-site-blocks > :first-child a {
+  color: #fff !important;
+}
+body:has(.soi-hero) .wp-site-blocks > :first-child .wp-block-navigation {
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+body:has(.soi-hero) .soi-hero {
+  margin-block-start: 0 !important;
+}
+
+/* Når man har scrollet ned: creme baggrund */
+body:has(.soi-hero) .wp-site-blocks > :first-child.is-scrolled {
+  background-color: var(--wp--preset--color--cream) !important;
+  box-shadow: 0 4px 20px rgba(46, 19, 20, 0.08);
+}
+
+/* Når man har scrollet ned: brune links og brunt logo, ingen baggrund */
+body:has(.soi-hero) .wp-site-blocks > :first-child a {
+  transition: color 0.35s ease;
+}
+body:has(.soi-hero) .wp-site-blocks > :first-child .wp-block-site-logo img {
+  transition: filter 0.35s ease;
+}
+body:has(.soi-hero) .wp-site-blocks > :first-child.is-scrolled a {
+  color: var(--wp--preset--color--brown) !important;
+}
+body:has(.soi-hero) .wp-site-blocks > :first-child.is-scrolled .wp-block-site-logo img {
+  /* gør det hvide SVG-logo mørkebrunt */
+  filter: brightness(0) saturate(100%) invert(9%) sepia(35%) saturate(2400%) hue-rotate(320deg)
+    brightness(92%);
+}
+
+/* Popuppen */
+/* Skjul info-boksen under stenen på siden (men ikke i popuppen og ikke i editoren) */
+body:not(.editor-styles-wrapper) .soi-stone .soi-stone-info {
+  display: none;
+}
+.soi-stone-dialog {
+  border: none;
+  padding: 0;
+  width: calc(100% - 32px);
+  max-width: 1000px;
+  background: #ebe3da;
+  color: var(--wp--preset--color--text);
+  overflow: visible;
+}
+.soi-stone-dialog::backdrop {
+  background: rgba(247, 243, 238, 0.45);
+  backdrop-filter: blur(10px);
+}
+.soi-stone-dialog[open] {
+  animation: soi-pop 0.4s ease;
+}
+@keyframes soi-pop {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* To kolonner: sten til venstre, tekst til højre */
+.soi-stone-dialog__content {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  align-items: center;
+  gap: 48px;
+  padding: 96px 80px;
+  text-align: left;
+}
+.soi-stone-dialog__img {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto !important;
+  aspect-ratio: 1 / 1; /* altid kvadratisk ramme */
+  object-fit: contain; /* hele stenen vises, uden at blive strakt */
+  margin: 0 auto;
+}
+
+/* Navn */
+.soi-stone-dialog h3 {
+  font-size: clamp(32px, 3.5vw, 48px);
+  margin: 0 0 8px;
+}
+/* Ordet (GROWTH) */
+.soi-stone-dialog .soi-stone-info > p:first-of-type {
+  font-family: var(--wp--preset--font-family--dm-sans);
+  font-style: italic;
+  text-transform: uppercase;
+  font-size: 32px;
+  letter-spacing: 0.02em;
+  margin: 0 0 24px;
+}
+/* Beskrivelse */
+.soi-stone-dialog .soi-stone-info > p {
+  font-size: 16px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+/* Tags */
+.soi-stone-dialog .soi-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+.soi-stone-dialog .soi-tags p {
+  background: var(--wp--preset--color--brown);
+  color: var(--wp--preset--color--cream);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Kryds i hjørnet oppe til venstre */
+.soi-stone-dialog__close {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--wp--preset--color--brown);
+  border-radius: 50%;
+  background: none;
+  color: var(--wp--preset--color--brown);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.soi-stone-dialog__close:hover {
+  background: var(--wp--preset--color--brown);
+  color: var(--wp--preset--color--cream);
+}
+
+/* Mobil: stenen over teksten */
+@media (max-width: 781px) {
+  .soi-stone-dialog__content {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 72px 24px 40px;
+    text-align: center;
+  }
+  .soi-stone-dialog__img {
+    max-width: 180px;
+  }
+  .soi-stone-dialog .soi-tags {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .soi-stone-dialog[open] {
+    animation: none;
+  }
+  .soi-stone img {
+    transition: none;
   }
 }
