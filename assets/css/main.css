@@ -1,7 +1,17 @@
 /* =========================================
    Soï – egen CSS (interaktivitet og overlay)
    ========================================= */
-
+/* ---------- Header på sider uden hero: brunt logo + store bogstaver ---------- */
+body:not(:has(.soi-hero)) .wp-site-blocks > :first-child .wp-block-site-logo img {
+  filter: brightness(0) saturate(100%) invert(9%) sepia(35%) saturate(2400%) hue-rotate(320deg)
+    brightness(92%);
+}
+body:not(:has(.soi-hero)) .wp-site-blocks > :first-child .wp-block-navigation {
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
 /* ---------- Header oven på hero-videoen ----------
    Gælder kun sider med en Cover-blok med klassen .soi-hero.
    Headeren er det første element i .wp-site-blocks */
