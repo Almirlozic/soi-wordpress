@@ -1,42 +1,4 @@
 /* =========================================
-   Soï – main.css
-   Al styling til sitet ligger i denne fil.
-   WordPress bruges kun til indhold og layout.
-   ========================================= */
-
-/* =========================================
-   1. SKRIFTTYPER (ligger i assets/fonts)
-   ========================================= */
-@font-face {
-  font-family: "Playfair Display";
-  src: url("../fonts/PlayfairDisplay-Variable.ttf") format("truetype");
-  font-weight: 400 900;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Playfair Display";
-  src: url("../fonts/PlayfairDisplay-Italic-Variable.ttf") format("truetype");
-  font-weight: 400 900;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "DM Sans";
-  src: url("../fonts/DMSans-Variable.ttf") format("truetype");
-  font-weight: 100 1000;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "DM Sans";
-  src: url("../fonts/DMSans-Italic-Variable.ttf") format("truetype");
-  font-weight: 100 1000;
-  font-style: italic;
-  font-display: swap;
-}
-
-/* =========================================
    2. VARIABLER (samme navne som i vores design system i Figma)
    ========================================= */
 :root {
@@ -248,17 +210,14 @@ body:has(.soi-hero) .wp-site-blocks > :first-child.is-scrolled .wp-block-site-lo
    7. OUR STONES: klikbare sten + popup
    ========================================= */
 
-/* Stenene på siden kan klikkes */
 .soi-stone {
   cursor: pointer;
 }
 
-/* Skjul info-boksen under stenen på siden (men ikke i popuppen og ikke i editoren) */
 body:not(.editor-styles-wrapper) .soi-stone .soi-stone-info {
   display: none;
 }
 
-/* Selve popuppen (<dialog>, laves af main.js) */
 .soi-stone-dialog {
   border: none;
   padding: 0;
@@ -300,8 +259,8 @@ body:not(.editor-styles-wrapper) .soi-stone .soi-stone-info {
   width: 100%;
   max-width: 300px;
   height: auto !important;
-  aspect-ratio: 1 / 1; /* altid kvadratisk ramme */
-  object-fit: contain; /* hele stenen vises uden at blive strakt */
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
   margin: 0 auto;
 }
 
