@@ -21,3 +21,9 @@ add_action( 'wp_enqueue_scripts', function () {
 		true
 	);
 } );
+
+add_shortcode('soi_meaning', function () {
+    $terms = get_the_terms(get_the_ID(), 'pa_meaning');
+    if (!$terms || is_wp_error($terms)) return '';
+    return '<p class="soi-meaning">' . esc_html($terms[0]->name) . '</p>';
+});

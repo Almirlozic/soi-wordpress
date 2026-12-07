@@ -1,5 +1,3 @@
-//soi js
-// Sticky header: tilføjer klassen .is-scrolled, når man har scrollet ned
 const header = document.querySelector(".wp-site-blocks > :first-child");
 
 if (header) {
@@ -15,7 +13,6 @@ if (header) {
 const stones = document.querySelectorAll(".soi-stone");
 
 if (stones.length) {
-  // Én popup (dialog), som genbruges til alle sten
   const dialog = document.createElement("dialog");
   dialog.className = "soi-stone-dialog";
   dialog.setAttribute("aria-label", "Information om stenen");

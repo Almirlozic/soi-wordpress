@@ -64,6 +64,14 @@ a {
   color: #fff;
 }
 
+/* Meaning over produktnavnet i shoppen */
+.soi-meaning {
+  font-family: var(--soi-font-overskrift);
+  font-size: 14px;
+  color: var(--soi-daempet);
+  margin: 0 0 4px;
+}
+
 /* =========================================
    4. KNAPPER
    ========================================= */
