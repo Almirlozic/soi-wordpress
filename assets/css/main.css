@@ -1,120 +1,184 @@
 /* =========================================
-   Soï – egen CSS (interaktivitet og overlay)
+   Soï – main.css
+   Al styling til sitet ligger i denne fil.
+   WordPress bruges kun til indhold og layout.
    ========================================= */
-/* ---------- Header på sider uden hero: brunt logo + store bogstaver ---------- */
-body:not(:has(.soi-hero)) .wp-site-blocks > :first-child .wp-block-site-logo img {
-  filter: brightness(0) saturate(100%) invert(9%) sepia(35%) saturate(2400%) hue-rotate(320deg)
-    brightness(92%);
+
+/* =========================================
+   1. SKRIFTTYPER (ligger i assets/fonts)
+   ========================================= */
+@font-face {
+  font-family: "Playfair Display";
+  src: url("../fonts/PlayfairDisplay-Variable.ttf") format("truetype");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
 }
-body:not(:has(.soi-hero)) .wp-site-blocks > :first-child .wp-block-navigation {
-  font-size: 16px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-weight: 500;
+@font-face {
+  font-family: "Playfair Display";
+  src: url("../fonts/PlayfairDisplay-Italic-Variable.ttf") format("truetype");
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
 }
-/* ---------- Header oven på hero-videoen ----------
-   Gælder kun sider med en Cover-blok med klassen .soi-hero.
-   Headeren er det første element i .wp-site-blocks */
-body:has(.soi-hero) .wp-site-blocks > :first-child {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 10;
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/DMSans-Variable.ttf") format("truetype");
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
 }
-body:has(.soi-hero) .wp-site-blocks > :first-child,
-body:has(.soi-hero) .wp-site-blocks > :first-child * {
-  background-color: transparent !important;
-}
-body:has(.soi-hero) .wp-site-blocks > :first-child a {
-  color: #fff !important;
-  font-weight: 500;
-}
-body:has(.soi-hero) .wp-site-blocks > :first-child .wp-block-navigation {
-  font-size: 16px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-body:has(.soi-hero) .soi-hero {
-  margin-block-start: 0 !important;
-}
-/* Når du er logget ind, er der en sort admin-bar øverst */
-body.admin-bar:has(.soi-hero) .wp-site-blocks > :first-child {
-  top: 32px;
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/DMSans-Italic-Variable.ttf") format("truetype");
+  font-weight: 100 1000;
+  font-style: italic;
+  font-display: swap;
 }
 
-/* ---------- Knapper: hover og fokus ---------- */
+/* =========================================
+   2. VARIABLER (samme navne som i vores design system i Figma)
+   ========================================= */
+:root {
+  --soi-brun: #2e1314;
+  --soi-brun-hover: #4d2e2f;
+  --soi-tekst: #4a3a37;
+  --soi-creme: #f7f3ee;
+  --soi-sand: #f5f0e9;
+  --soi-beige: #ebe3da;
+  --soi-taupe: #cbb9b0;
+  --soi-linje: #d9cfc8;
+  --soi-daempet: #7a6a66;
+
+  --soi-font-overskrift: "Playfair Display", Georgia, serif;
+  --soi-font-tekst: "DM Sans", system-ui, sans-serif;
+
+  /* Det hvide SVG-logo farvet mørkebrunt */
+  --soi-logo-brun: brightness(0) saturate(100%) invert(9%) sepia(35%) saturate(2400%)
+    hue-rotate(320deg) brightness(92%);
+}
+
+/* =========================================
+   3. BASIS
+   ========================================= */
+body {
+  background-color: var(--soi-creme);
+  color: var(--soi-tekst);
+  font-family: var(--soi-font-tekst);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--soi-font-overskrift);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--soi-brun);
+}
+h1 {
+  font-size: clamp(40px, 5vw, 64px);
+}
+h2 {
+  font-size: clamp(28px, 3vw, 44px);
+}
+h3 {
+  font-size: 28px;
+}
+
+a {
+  color: var(--soi-brun);
+}
+
+/* Tekst i Cover-blokke (fx hero-videoen) er hvid */
+.wp-block-cover,
+.wp-block-cover h1,
+.wp-block-cover h2,
+.wp-block-cover p {
+  color: #fff;
+}
+
+/* =========================================
+   4. KNAPPER
+   ========================================= */
 .wp-block-button__link {
+  background-color: var(--soi-brun);
+  color: var(--soi-sand);
+  border-radius: 999px;
+  font-family: var(--soi-font-tekst);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 16px 32px;
   transition:
     background-color 0.3s ease,
     color 0.3s ease,
     transform 0.3s ease;
 }
 .wp-block-button__link:hover {
-  background-color: #4d2e2f !important;
-  color: var(--wp--preset--color--sand) !important;
+  background-color: var(--soi-brun-hover) !important;
+  color: var(--soi-sand) !important;
   transform: translateY(-2px);
 }
-.wp-block-button.is-style-outline .wp-block-button__link:hover {
-  background-color: var(--wp--preset--color--brown);
-  color: var(--wp--preset--color--sand);
+
+/* Outline-knap */
+.wp-block-button.is-style-outline .wp-block-button__link {
+  background: transparent;
+  color: var(--soi-brun);
+  border: 1px solid var(--soi-brun);
 }
+.wp-block-button.is-style-outline .wp-block-button__link:hover {
+  background-color: var(--soi-brun) !important;
+  color: var(--soi-sand) !important;
+}
+
+/* Tydelig fokusramme til tastaturbrugere (tilgængelighed) */
 .wp-block-button__link:focus-visible {
-  outline: 2px solid var(--wp--preset--color--taupe);
+  outline: 2px solid var(--soi-taupe);
   outline-offset: 3px;
 }
-@media (prefers-reduced-motion: reduce) {
-  .wp-block-button__link {
-    transition: none;
-  }
-  .wp-block-button__link:hover {
-    transform: none;
-  }
-}
-/* Fire sten fordelt jævnt og centreret */
-.soi-stones {
-  max-width: 900px;
-  margin-inline: auto !important;
-}
-.soi-stones > .wp-block-column {
-  flex: 1 1 0 !important;
-}
 
-/* ---------- Mørke sektioner (fx Gifts & Inspiration) ---------- */
-.soi-dark,
-.soi-dark h1,
-.soi-dark h2,
-.soi-dark h3,
-.soi-dark p,
-.soi-dark a:not(.wp-block-button__link) {
-  color: var(--wp--preset--color--cream) !important;
-}
+/* =========================================
+   5. HEADER
+   ========================================= */
 
-/* Lyse knapper med brun tekst på mørk baggrund */
-.soi-dark .wp-block-button__link {
-  background-color: var(--wp--preset--color--cream) !important;
-  color: var(--wp--preset--color--brown) !important;
-}
-.soi-dark .wp-block-button__link:hover {
-  background-color: #e4ded6 !important;
-  color: var(--wp--preset--color--brown) !important;
-}
-
-/* ---------- Header: sticky på alle sider ---------- */
+/* Alle sider: headeren bliver siddende øverst, når man scroller */
 .wp-site-blocks > :first-child {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: var(--wp--preset--color--cream);
+  background-color: var(--soi-creme);
   transition:
     background-color 0.35s ease,
     box-shadow 0.35s ease;
 }
+/* Plads til den sorte admin-bar, når man er logget ind */
 body.admin-bar .wp-site-blocks > :first-child {
-  top: 32px; /* plads til den sorte admin-bar, når du er logget ind */
+  top: 32px;
 }
 
-/* ---------- Forsiden: gennemsigtig header oven på videoen ---------- */
+/* Menuen: store bogstaver på alle sider */
+.wp-site-blocks > :first-child .wp-block-navigation {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Sider UDEN hero-video: brune links og brunt logo */
+body:not(:has(.soi-hero)) .wp-site-blocks > :first-child a {
+  color: var(--soi-brun);
+}
+body:not(:has(.soi-hero)) .wp-site-blocks > :first-child .wp-block-site-logo img {
+  filter: var(--soi-logo-brun);
+}
+
+/* Forsiden (har .soi-hero): gennemsigtig header med hvid tekst oven på videoen */
 body:has(.soi-hero) .wp-site-blocks > :first-child {
   position: fixed;
   left: 0;
@@ -126,50 +190,82 @@ body:has(.soi-hero) .wp-site-blocks > :first-child * {
 }
 body:has(.soi-hero) .wp-site-blocks > :first-child a {
   color: #fff !important;
-}
-body:has(.soi-hero) .wp-site-blocks > :first-child .wp-block-navigation {
-  font-size: 16px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-body:has(.soi-hero) .soi-hero {
-  margin-block-start: 0 !important;
-}
-
-/* Når man har scrollet ned: creme baggrund */
-body:has(.soi-hero) .wp-site-blocks > :first-child.is-scrolled {
-  background-color: var(--wp--preset--color--cream) !important;
-  box-shadow: 0 4px 20px rgba(46, 19, 20, 0.08);
-}
-
-/* Når man har scrollet ned: brune links og brunt logo, ingen baggrund */
-body:has(.soi-hero) .wp-site-blocks > :first-child a {
   transition: color 0.35s ease;
 }
 body:has(.soi-hero) .wp-site-blocks > :first-child .wp-block-site-logo img {
   transition: filter 0.35s ease;
 }
-body:has(.soi-hero) .wp-site-blocks > :first-child.is-scrolled a {
-  color: var(--wp--preset--color--brown) !important;
-}
-body:has(.soi-hero) .wp-site-blocks > :first-child.is-scrolled .wp-block-site-logo img {
-  /* gør det hvide SVG-logo mørkebrunt */
-  filter: brightness(0) saturate(100%) invert(9%) sepia(35%) saturate(2400%) hue-rotate(320deg)
-    brightness(92%);
+body:has(.soi-hero) .soi-hero {
+  margin-block-start: 0 !important;
 }
 
-/* Popuppen */
+/* Forsiden, når man har scrollet ned (klassen .is-scrolled sættes af main.js):
+   creme baggrund, brune links og brunt logo */
+body:has(.soi-hero) .wp-site-blocks > :first-child.is-scrolled {
+  background-color: var(--soi-creme) !important;
+  box-shadow: 0 4px 20px rgba(46, 19, 20, 0.08);
+}
+body:has(.soi-hero) .wp-site-blocks > :first-child.is-scrolled a {
+  color: var(--soi-brun) !important;
+}
+body:has(.soi-hero) .wp-site-blocks > :first-child.is-scrolled .wp-block-site-logo img {
+  filter: var(--soi-logo-brun);
+}
+
+/* =========================================
+   6. FORSIDE-SEKTIONER
+   ========================================= */
+
+/* A Reminder for Every Dream: fire sten fordelt jævnt og centreret */
+.soi-stones {
+  max-width: 900px;
+  margin-inline: auto !important;
+}
+.soi-stones > .wp-block-column {
+  flex: 1 1 0 !important;
+}
+
+/* Mørke sektioner (fx Gifts & Inspiration) */
+.soi-dark,
+.soi-dark h1,
+.soi-dark h2,
+.soi-dark h3,
+.soi-dark p,
+.soi-dark a:not(.wp-block-button__link) {
+  color: var(--soi-creme) !important;
+}
+/* Lyse knapper med brun tekst på mørk baggrund */
+.soi-dark .wp-block-button__link {
+  background-color: var(--soi-creme) !important;
+  color: var(--soi-brun) !important;
+}
+.soi-dark .wp-block-button__link:hover {
+  background-color: #e4ded6 !important;
+  color: var(--soi-brun) !important;
+}
+
+/* =========================================
+   7. OUR STONES: klikbare sten + popup
+   ========================================= */
+
+/* Stenene på siden kan klikkes */
+.soi-stone {
+  cursor: pointer;
+}
+
 /* Skjul info-boksen under stenen på siden (men ikke i popuppen og ikke i editoren) */
 body:not(.editor-styles-wrapper) .soi-stone .soi-stone-info {
   display: none;
 }
+
+/* Selve popuppen (<dialog>, laves af main.js) */
 .soi-stone-dialog {
   border: none;
   padding: 0;
   width: calc(100% - 32px);
   max-width: 1000px;
-  background: #ebe3da;
-  color: var(--wp--preset--color--text);
+  background: var(--soi-beige);
+  color: var(--soi-tekst);
   overflow: visible;
 }
 .soi-stone-dialog::backdrop {
@@ -205,7 +301,7 @@ body:not(.editor-styles-wrapper) .soi-stone .soi-stone-info {
   max-width: 300px;
   height: auto !important;
   aspect-ratio: 1 / 1; /* altid kvadratisk ramme */
-  object-fit: contain; /* hele stenen vises, uden at blive strakt */
+  object-fit: contain; /* hele stenen vises uden at blive strakt */
   margin: 0 auto;
 }
 
@@ -214,9 +310,9 @@ body:not(.editor-styles-wrapper) .soi-stone .soi-stone-info {
   font-size: clamp(32px, 3.5vw, 48px);
   margin: 0 0 8px;
 }
-/* Ordet (GROWTH) */
+/* Ordet (fx GROWTH) = det første afsnit direkte i info-boksen */
 .soi-stone-dialog .soi-stone-info > p:first-of-type {
-  font-family: var(--wp--preset--font-family--dm-sans);
+  font-family: var(--soi-font-tekst);
   font-style: italic;
   text-transform: uppercase;
   font-size: 32px;
@@ -238,8 +334,8 @@ body:not(.editor-styles-wrapper) .soi-stone .soi-stone-info {
   margin-top: 20px;
 }
 .soi-stone-dialog .soi-tags p {
-  background: var(--wp--preset--color--brown);
-  color: var(--wp--preset--color--cream);
+  background: var(--soi-brun);
+  color: var(--soi-creme);
   border-radius: 999px;
   padding: 6px 16px;
   font-size: 14px;
@@ -256,21 +352,24 @@ body:not(.editor-styles-wrapper) .soi-stone .soi-stone-info {
   height: 28px;
   display: grid;
   place-items: center;
-  border: 1.5px solid var(--wp--preset--color--brown);
+  border: 1.5px solid var(--soi-brun);
   border-radius: 50%;
   background: none;
-  color: var(--wp--preset--color--brown);
+  color: var(--soi-brun);
   font-size: 18px;
   line-height: 1;
   cursor: pointer;
 }
 .soi-stone-dialog__close:hover {
-  background: var(--wp--preset--color--brown);
-  color: var(--wp--preset--color--cream);
+  background: var(--soi-brun);
+  color: var(--soi-creme);
 }
 
-/* Mobil: stenen over teksten */
+/* =========================================
+   8. MOBIL
+   ========================================= */
 @media (max-width: 781px) {
+  /* Popup: stenen over teksten */
   .soi-stone-dialog__content {
     grid-template-columns: 1fr;
     gap: 24px;
@@ -286,6 +385,12 @@ body:not(.editor-styles-wrapper) .soi-stone .soi-stone-info {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .wp-block-button__link {
+    transition: none;
+  }
+  .wp-block-button__link:hover {
+    transform: none;
+  }
   .soi-stone-dialog[open] {
     animation: none;
   }
